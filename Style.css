@@ -25,7 +25,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px; /* supaya anchor (#karya, #podcast) tidak tertutup navbar */
+    scroll-padding-top: 90px; /* anchor (#karya, #podcast) tidak tertutup navbar */
     -webkit-text-size-adjust: 100%;
 }
 
@@ -258,7 +258,7 @@ footer h2 span {
 }
 
 /* =========================================================
-   7. INFOGRAPHICS
+   7. INFOGRAPHICS & TIMELINE
 ========================================================= */
 
 .infografis-section {
@@ -290,6 +290,22 @@ footer h2 span {
     padding: 20px;
 }
 
+/* Timeline proses penelitian */
+.timeline-item {
+    border-left: 3px solid var(--border);
+    padding-left: 18px;
+    margin: 22px 0 0;
+}
+
+.timeline-item h3 {
+    font-size: 19px;
+    margin: 10px 0 8px;
+}
+
+.timeline-item p {
+    margin-bottom: 0;
+}
+
 .highlight {
     background: #fff1f2;
     border-left: 5px solid var(--secondary);
@@ -310,37 +326,6 @@ footer h2 span {
 /* =========================================================
    8. DOCUMENTATION
 ========================================================= */
-/* Kartu persegi panjang (Laporan Akhir & Resume 1) */
-.document-card-wide {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 260px 1fr;
-    gap: 35px;
-    align-items: center;
-}
-
-.document-card-wide .document-icon {
-    margin-bottom: 0;
-}
-
-.document-card-wide .document-icon img {
-    max-width: 260px;
-}
-
-/* Versi ramping untuk Resume 1 (ikon kecil) */
-.document-card-compact {
-    grid-template-columns: 110px 1fr;
-    gap: 25px;
-}
-
-/* Di HP: kembali menumpuk ke bawah */
-@media (max-width: 768px) {
-    .document-card-wide,
-    .document-card-compact {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-}
 
 .document-grid {
     display: grid;
@@ -397,6 +382,39 @@ footer h2 span {
 
 .btn-document:hover {
     background: var(--secondary);
+}
+
+/* Kartu resume: isi rata tengah (horizontal & vertikal) */
+.document-grid .document-card:not(.document-card-wide) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Kartu terakhir yang sendirian di baris bawah: taruh di tengah */
+.document-grid .document-card:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 15px);
+}
+
+/* Kartu persegi panjang (Laporan Akhir): cover kiri, teks kanan */
+.document-card-wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.document-card-wide .document-icon {
+    margin-bottom: 0;
+}
+
+.document-card-wide .document-icon img {
+    max-width: 260px;
 }
 
 /* =========================================================
@@ -487,7 +505,7 @@ footer h2 span {
     margin-top: 15px;
 }
 
-/* ABOUT PROFILE */
+/* About */
 
 .about-grid {
     display: grid;
@@ -557,6 +575,10 @@ footer h2 span {
     margin-bottom: 80px;
 }
 
+.second-group {
+    margin-top: 70px;
+}
+
 .journal-group-title {
     border-left: 5px solid var(--secondary);
     padding-left: 22px;
@@ -624,10 +646,7 @@ footer h2 span {
     color: #94a3b8;
     border-top: 1px solid var(--border);
     padding-top: 12px;
-}
-
-.second-group {
-    margin-top: 70px;
+    text-align: left;
 }
 
 .journal-quote {
@@ -717,6 +736,15 @@ footer p {
     .about-card {
         padding: 30px;
     }
+
+    .document-card-wide {
+        grid-template-columns: 200px 1fr;
+        gap: 25px;
+    }
+
+    .document-card-wide .document-icon img {
+        max-width: 200px;
+    }
 }
 
 /* =========================================================
@@ -793,7 +821,7 @@ footer p {
         font-size: 22px;
     }
 
-    /* Infographic */
+    /* Infographic & timeline */
     .infografis-section {
         padding-left: 20px;
         padding-right: 20px;
@@ -808,6 +836,10 @@ footer p {
         padding: 5px;
     }
 
+    .timeline-item h3 {
+        font-size: 18px;
+    }
+
     /* Documentation, About, Journal */
     .document-grid,
     .about-grid,
@@ -818,6 +850,20 @@ footer p {
 
     .document-card {
         padding: 25px;
+    }
+
+    .document-card-wide {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .document-card-wide .document-icon img {
+        max-width: 220px;
+    }
+
+    .document-grid .document-card:last-child:nth-child(even) {
+        width: 100%;
     }
 
     .document-card:hover,
@@ -935,7 +981,7 @@ footer p {
         padding-right: 16px;
     }
 
-    /* Tombol selebar layar agar mudah ditekan */
+    /* Tombol selebar kartu agar mudah ditekan */
     .btn,
     .btn-document {
         display: block;
@@ -960,6 +1006,10 @@ footer p {
     .about-card,
     .journal-card {
         padding: 20px;
+    }
+
+    .timeline-item {
+        padding-left: 14px;
     }
 
     .journal-hero {
