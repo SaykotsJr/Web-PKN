@@ -310,6 +310,37 @@ footer h2 span {
 /* =========================================================
    8. DOCUMENTATION
 ========================================================= */
+/* Kartu persegi panjang (Laporan Akhir & Resume 1) */
+.document-card-wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.document-card-wide .document-icon {
+    margin-bottom: 0;
+}
+
+.document-card-wide .document-icon img {
+    max-width: 260px;
+}
+
+/* Versi ramping untuk Resume 1 (ikon kecil) */
+.document-card-compact {
+    grid-template-columns: 110px 1fr;
+    gap: 25px;
+}
+
+/* Di HP: kembali menumpuk ke bawah */
+@media (max-width: 768px) {
+    .document-card-wide,
+    .document-card-compact {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
 
 .document-grid {
     display: grid;
